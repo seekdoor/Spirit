@@ -1,11 +1,6 @@
-# -*- coding: utf-8 -*-
-
-from django.conf.urls import re_path
+from django.urls import path
 
 from . import views
 
-
-app_name = 'history'
-urlpatterns = [
-    re_path(r'^(?P<comment_id>[0-9]+)/$', views.detail, name='detail'),
-]
+app_name = "history"
+urlpatterns = [path("<int:comment_id>/", views.detail, name="detail")]

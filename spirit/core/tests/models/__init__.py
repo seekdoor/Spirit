@@ -1,13 +1,15 @@
-# -*- coding: utf-8 -*-
-
 from .auto_slug import (
-    AutoSlugPopulateFromModel, AutoSlugModel,
-    AutoSlugDefaultModel, AutoSlugBadPopulateFromModel
+    AutoSlugBadPopulateFromModel,
+    AutoSlugDefaultModel,
+    AutoSlugModel,
+    AutoSlugPopulateFromModel,
 )
 from .task_result import TaskResultModel
 
 __all__ = [
-    'AutoSlugPopulateFromModel', 'AutoSlugModel',
-    'AutoSlugDefaultModel', 'AutoSlugBadPopulateFromModel',
-    'TaskResultModel'
+    "AutoSlugPopulateFromModel",
+    "AutoSlugModel",
+    "AutoSlugDefaultModel",
+    "AutoSlugBadPopulateFromModel",
+    "TaskResultModel",
 ]

@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
@@ -7,27 +5,26 @@ from .models import TopicNotification
 
 
 class NotificationForm(forms.ModelForm):
-
-    is_active = forms.BooleanField(widget=forms.HiddenInput(), initial=True, required=False)
+    is_active = forms.BooleanField(
+        widget=forms.HiddenInput(), initial=True, required=False
+    )
 
     class Meta:
         model = TopicNotification
-        fields = ['is_active', ]
+        fields = ["is_active"]
 
 
 class NotificationCreationForm(NotificationForm):
-
     def __init__(self, user=None, topic=None, *args, **kwargs):
-        super(NotificationCreationForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self.user = user
         self.topic = topic
 
     def clean(self):
-        cleaned_data = super(NotificationCreationForm, self).clean()
+        cleaned_data = super().clean()
 
         notification = TopicNotification.objects.filter(
-            user=self.user,
-            topic=self.topic
+            user=self.user, topic=self.topic
         )
 
         if notification.exists():
@@ -38,7 +35,9 @@ class NotificationCreationForm(NotificationForm):
         comment = self.topic.comment_set.last()
 
         if comment is None:
-            raise forms.ValidationError(_("You can't subscribe to a topic with no comments"))
+            raise forms.ValidationError(
+                _("You can't subscribe to a topic with no comments")
+            )
 
         return cleaned_data
 
@@ -48,4 +47,4 @@ class NotificationCreationForm(NotificationForm):
             self.instance.topic = self.topic
             self.instance.comment = self.topic.comment_set.last()
 
-        return super(NotificationCreationForm, self).save(commit)
+        return super().save(commit)

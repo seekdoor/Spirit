@@ -1,12 +1,10 @@
-# -*- coding: utf-8 -*-
-
 from django.db.models.fields import SlugField
 from django.utils.encoding import smart_str
 from django.utils.text import slugify
 
 from spirit.core.conf import settings
 
-__all__ = ['AutoSlugField', ]
+__all__ = ["AutoSlugField"]
 
 
 class AutoSlugField(SlugField):
@@ -19,18 +17,18 @@ class AutoSlugField(SlugField):
     """
 
     def __init__(self, *args, **kwargs):
-        self.populate_from = kwargs.pop('populate_from', None)
-        kwargs['allow_unicode'] = settings.ST_UNICODE_SLUGS
-        super(AutoSlugField, self).__init__(*args, **kwargs)
+        self.populate_from = kwargs.pop("populate_from", None)
+        kwargs["allow_unicode"] = settings.ST_UNICODE_SLUGS
+        super().__init__(*args, **kwargs)
 
     def pre_save(self, instance, add):
-        default = super(AutoSlugField, self).pre_save(instance, add)
+        default = super().pre_save(instance, add)
 
         if default or not add or not self.populate_from:
             return default
 
         inst = instance
-        for attr in self.populate_from.split('.'):
+        for attr in self.populate_from.split("."):
             value = getattr(inst, attr)
             inst = value
 
@@ -38,16 +36,16 @@ class AutoSlugField(SlugField):
             return default
 
         slug = slugify(smart_str(value), allow_unicode=settings.ST_UNICODE_SLUGS)
-        slug = slug[:self.max_length].strip('-')
+        slug = slug[: self.max_length].strip("-")
 
         # Update the model’s attribute
         setattr(instance, self.attname, slug)
         return slug
 
     def deconstruct(self):
-        name, path, args, kwargs = super(AutoSlugField, self).deconstruct()
+        name, path, args, kwargs = super().deconstruct()
 
         if self.populate_from is not None:
-            kwargs['populate_from'] = self.populate_from
+            kwargs["populate_from"] = self.populate_from
 
         return name, path, args, kwargs

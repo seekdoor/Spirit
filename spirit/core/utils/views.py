@@ -1,9 +1,6 @@
-# -*- coding: utf-8 -*-
-
-
 def is_post(request):
     """Check request is a POST"""
-    return request.method == 'POST'
+    return request.method == "POST"
 
 
 def post_data(request):
@@ -20,4 +17,4 @@ def post_files(request):
 
 
 def is_ajax(request):
-    return request.META.get('HTTP_X_REQUESTED_WITH') == 'XMLHttpRequest'
+    return request.headers.get("x-requested-with") == "XMLHttpRequest"

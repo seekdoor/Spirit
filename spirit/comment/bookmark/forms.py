@@ -1,18 +1,15 @@
-# -*- coding: utf-8 -*-
-
 from django import forms
 
 from .models import CommentBookmark
 
 
 class BookmarkForm(forms.ModelForm):
-
     class Meta:
         model = CommentBookmark
-        fields = ['comment_number']
+        fields = ["comment_number"]
 
     def __init__(self, user=None, topic=None, *args, **kwargs):
-        super(BookmarkForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self.user = user
         self.topic = topic
 
@@ -21,4 +18,5 @@ class BookmarkForm(forms.ModelForm):
         CommentBookmark.increase_to(
             user=self.user,
             topic=self.topic,
-            comment_number=self.cleaned_data['comment_number'])
+            comment_number=self.cleaned_data["comment_number"],
+        )

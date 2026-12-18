@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
@@ -7,21 +5,19 @@ from .models import CommentLike
 
 
 class LikeForm(forms.ModelForm):
-
     class Meta:
         model = CommentLike
         fields = []
 
     def __init__(self, user=None, comment=None, *args, **kwargs):
-        super(LikeForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         self.user = user
         self.comment = comment
 
     def clean(self):
-        cleaned_data = super(LikeForm, self).clean()
+        cleaned_data = super().clean()
 
-        like = CommentLike.objects.filter(user=self.user,
-                                          comment=self.comment)
+        like = CommentLike.objects.filter(user=self.user, comment=self.comment)
 
         if like.exists():
             # Do this since some of the unique_together fields are excluded.
@@ -34,4 +30,4 @@ class LikeForm(forms.ModelForm):
             self.instance.user = self.user
             self.instance.comment = self.comment
 
-        return super(LikeForm, self).save(commit)
+        return super().save(commit)

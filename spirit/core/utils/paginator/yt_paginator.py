@@ -1,11 +1,9 @@
-# -*- coding: utf-8 -*-
-
 from django.core.paginator import InvalidPage
 
 from ...conf import settings
 
 
-class YTPaginator(object):
+class YTPaginator:
     """
     It'll limit the page list to a given limit
     """
@@ -45,7 +43,7 @@ class YTPaginator(object):
         return page
 
 
-class YTPage(object):
+class YTPage:
     def __init__(self, object_list, number, paginator):
         self.object_list = object_list
         self.number = number
@@ -54,7 +52,7 @@ class YTPage(object):
         self._max_pages = settings.ST_YT_PAGINATOR_PAGE_RANGE * 2 + 1
 
     def __repr__(self):
-        return '<Page %s>' % self.number
+        return "<Page %s>" % self.number
 
     def __len__(self):
         return len(self.object_list)

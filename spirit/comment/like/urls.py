@@ -1,12 +1,9 @@
-# -*- coding: utf-8 -*-
-
-from django.conf.urls import re_path
+from django.urls import path
 
 from . import views
 
-
-app_name = 'like'
+app_name = "like"
 urlpatterns = [
-    re_path(r'^(?P<comment_id>[0-9]+)/create/$', views.create, name='create'),
-    re_path(r'^(?P<pk>[0-9]+)/delete/$', views.delete, name='delete'),
+    path("<int:comment_id>/create/", views.create, name="create"),
+    path("<int:pk>/delete/", views.delete, name="delete"),
 ]

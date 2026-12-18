@@ -1,9 +1,7 @@
-# -*- coding: utf-8 -*-
+from django.urls import include, path
 
-from django.conf.urls import include, re_path
-
-from ..views import register
 from ..forms import RegistrationForm
+from ..views import register
 
 
 class CustomRegisterForm(RegistrationForm):
@@ -15,6 +13,6 @@ def register_view(request):
 
 
 urlpatterns = [
-    re_path(r'^user/register/$', register_view, name='register'),
-    re_path(r'^', include('spirit.urls')),
+    path("user/register/", register_view, name="register"),
+    path("", include("spirit.urls")),
 ]
